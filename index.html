@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplify Per-Branch Custom Headers Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+            color: #333;
+        }
+        h1 { color: #ff9900; }
+        .info {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        code {
+            background: #e8e8e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Amplify Per-Branch Headers Demo</h1>
+    <p>This minimal site validates that custom HTTP headers are applied per branch using the build-phase copy approach.</p>
+    <div class="info">
+        <p><strong>How to verify:</strong></p>
+        <p>Open DevTools &rarr; Network tab &rarr; reload &rarr; inspect response headers on this page.</p>
+        <p>Each branch (prod, staging, dev) should return a different <code>X-Environment</code> header value.</p>
+    </div>
+</body>
+</html>

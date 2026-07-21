@@ -1,0 +1,9 @@
+customHeaders:
+  - pattern: "**/*"
+    headers:
+      - key: X-Environment
+        value: "staging"
+      - key: X-Robots-Tag
+        value: "noindex, nofollow"
+      - key: X-Content-Type-Options
+        value: "nosniff"

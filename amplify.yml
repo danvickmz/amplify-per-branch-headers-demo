@@ -1,0 +1,25 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Current branch is $AWS_BRANCH"
+        - |
+          if [ -f "customHttp.${AWS_BRANCH}.yml" ]; then
+            echo "Using customHttp.${AWS_BRANCH}.yml"
+            cp "customHttp.${AWS_BRANCH}.yml" customHttp.yml
+          else
+            echo "No branch-specific header file found for '${AWS_BRANCH}', falling back to dev"
+            cp "customHttp.dev.yml" customHttp.yml
+          fi
+        - echo "customHttp.yml contents:"
+        - cat customHttp.yml
+    build:
+      commands:
+        - echo "No build step needed for static site"
+  artifacts:
+    baseDirectory: /
+    files:
+      - "**/*"
+  cache:
+    paths: []
